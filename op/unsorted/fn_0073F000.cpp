@@ -202,3 +202,14 @@ double fn_0073f545(double value, int *volatile exponent)
 }
 
 // MATCH-ONLY: read the x87 status word after pending exceptions are checked.
+// FUNCTION: STARFLEETOP 0x0073f606
+int fn_0073f606()
+{
+	short status;
+	__asm {
+		fstsw status
+	}
+	return status;
+}
+
+// MATCH-ONLY: save the x87 status without waiting, then clear exceptions.
