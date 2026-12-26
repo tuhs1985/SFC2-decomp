@@ -239,3 +239,38 @@ void fn_007411e6(int start, int relative, int year, int month, int week, int wee
 		g_0088f688 = year;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00741326
+char *fn_00741326(const struct tm *time)
+{
+	int *data = fn_0073c023();
+	char *p;
+	if (!data[14] && !(data[14] = (int)malloc(26)))
+		p = g_00c800bc;
+	else
+		p = (char *)data[14];
+	char *result = p;
+	int day = time->tm_wday * 3;
+	int month = time->tm_mon * 3;
+	for (int i = 0; i < 3;) {
+		p[0] = "SunMonTueWedThuFriSat"[day + i];
+		p[4] = "JanFebMarAprMayJunJulAugSepOctNovDec"[month + i++];
+		++p;
+	}
+	*p = ' ';
+	p += 4;
+	*p++ = ' ';
+	p = fn_007413f0(p, time->tm_mday);
+	*p++ = ' ';
+	p = fn_007413f0(p, time->tm_hour);
+	*p++ = ':';
+	p = fn_007413f0(p, time->tm_min);
+	*p++ = ':';
+	p = fn_007413f0(p, time->tm_sec);
+	*p++ = ' ';
+	p = fn_007413f0(p, time->tm_year / 100 + 19);
+	p = fn_007413f0(p, time->tm_year % 100);
+	*p++ = '\n';
+	*p = 0;
+	return result;
+}
