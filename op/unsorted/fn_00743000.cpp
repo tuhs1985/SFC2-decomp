@@ -200,3 +200,38 @@ D fn_007433a1(D *arg)
 		return fn_00743455(name);
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00743455
+D fn_00743455(const D &arg)
+{
+	D prefix;
+	switch (*g_00c800fc) {
+	case 'B':
+		prefix.fn_00745172("volatile");
+		if (!arg.fn_00744d09())
+			prefix.fn_00744f6f(' ');
+	case 'A': {
+		D ref = arg;
+		++g_00c800fc;
+		ref.flags |= 16;
+		return fn_00744016(prefix, ref, 0);
+	}
+	case '$':
+		if (g_00c800fc[1] != '$') {
+			if (!g_00c800fc[1])
+				return 2 + arg;
+			return D(1);
+		} else {
+			g_00c800fc += 2;
+			switch (*g_00c800fc) {
+			case 0: return 2 + arg;
+			case 'A': ++g_00c800fc; return fn_00743cb0(arg);
+			case 'B': ++g_00c800fc; return fn_0074454d(arg, 1);
+			case 'C': ++g_00c800fc; return fn_0074379d(fn_0074414b(arg, 0, D(), 0));
+			default: return D(1);
+			}
+		}
+	case 0: return 2 + arg;
+	default: return fn_0074379d(arg);
+	}
+}
