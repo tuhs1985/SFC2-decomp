@@ -171,3 +171,13 @@ D fn_007432d3()
 	} else
 		return D(2);
 }
+
+// FUNCTION: STARFLEETOP 0x0074336f
+D fn_0074336f(D *name)
+{
+	if (*g_00c800fc == '@') {
+		++g_00c800fc;
+		return D(name);
+	}
+	return fn_007433a1(name);
+}
