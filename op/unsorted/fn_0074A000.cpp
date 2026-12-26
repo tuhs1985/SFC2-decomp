@@ -418,3 +418,25 @@ int fn_0074a746(int fd, long size)
 	}
 	return -1;
 }
+
+// FUNCTION: STARFLEETOP 0x0074a86b
+char *fn_0074a86b()
+{
+	char **names = g_00892158;
+	unsigned int size = 0;
+	int i;
+	for (i = 0; i < 7; i++)
+		size += strlen(names[i]) + strlen(names[i + 7]) + 2;
+	char *result = (char *)malloc(size + 1);
+	if (result) {
+		char *p = result;
+		for (i = 0; i < 7; i++) {
+			*p++ = ':';
+			p += strlen(fn_007364c0(p, names[i]));
+			*p++ = ':';
+			p += strlen(fn_007364c0(p, names[i + 7]));
+		}
+		*p = 0;
+	}
+	return result;
+}
