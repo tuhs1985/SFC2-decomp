@@ -483,3 +483,65 @@ D fn_00741811()
 		name = "operator" + name;
 	return name;
 }
+
+// FUNCTION: STARFLEETOP 0x00741bbb
+D fn_00741bbb()
+{
+	D name;
+	char bracket = 0;
+	while (!(name.flags & 15) && *g_00c800fc && *g_00c800fc != '@') {
+		if (!name.fn_00744d09()) {
+			D scoped = "::" + name;
+			name = scoped;
+			if (bracket) {
+				D qualified = '[' + name;
+				name = qualified;
+				bracket = 0;
+			}
+		}
+		if (*g_00c800fc == '?') {
+			++g_00c800fc;
+			char code = *g_00c800fc;
+			switch (code) {
+			case '$':
+				--g_00c800fc;
+				name = fn_00741758() + name;
+				break;
+			case '%': {
+				while (code != '@')
+					code = *++g_00c800fc;
+				++g_00c800fc;
+				D scope = "`anonymous namespace'" + name;
+				name = scope;
+				break;
+			}
+			case '?':
+				if (!(g_00c8010c & 0x1000)) {
+					D local = '`' + fn_007415e1();
+					name = local + '\'' + name;
+				} else
+					fn_007415e1();
+				break;
+			case 'I':
+				++g_00c800fc;
+				name = fn_00741758() + ']' + name;
+				bracket = 1;
+				break;
+			default:
+				if (!(g_00c8010c & 0x1000))
+					name = fn_0074472d() + name;
+				else
+					fn_0074472d();
+			}
+		} else
+			name = fn_00741758() + name;
+	}
+	if (*g_00c800fc) {
+		if (*g_00c800fc != '@')
+			name.fn_007451ed(1);
+	} else if (name.fn_00744d09())
+		name.fn_007451ed(2);
+	else
+		name = D(2) + "::" + name;
+	return name;
+}
