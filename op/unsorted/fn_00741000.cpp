@@ -383,3 +383,26 @@ D fn_0074172e()
 	}
 	return fn_00741758();
 }
+
+// FUNCTION: STARFLEETOP 0x00741758
+D fn_00741758()
+{
+	int index = *g_00c800fc - '0';
+	if (index >= 0 && index <= 9) {
+		++g_00c800fc;
+		return (*g_00c800f4)[index];
+	} else {
+		D name;
+		if (*g_00c800fc == '?') {
+			name = fn_00741f6a();
+			if (*g_00c800fc++ != '@') {
+				--g_00c800fc;
+				name.fn_007451ed(*g_00c800fc ? 1 : 2);
+			}
+		} else
+			name = D(&g_00c800fc, '@');
+		if (g_00c800f4->last != 9)
+			*g_00c800f4 += name;
+		return name;
+	}
+}
