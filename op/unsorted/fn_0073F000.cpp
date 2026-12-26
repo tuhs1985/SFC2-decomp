@@ -241,3 +241,48 @@ int fn_0073f623(int value, int mask)
 }
 
 // MATCH-ONLY: raise the selected x87 exceptions with the original extended precision operands.
+// FUNCTION: STARFLEETOP 0x0073f646
+void fn_0073f646(int flags)
+{
+	double temp;
+	int integer;
+	if (flags & 1) {
+		__asm {
+			fld tbyte ptr g_0088f3f8
+			fistp integer
+			fwait
+		}
+	}
+	if (flags & 8) {
+		__asm {
+			fstsw ax
+			fld tbyte ptr g_0088f3f8
+			fstp temp
+			fwait
+			fstsw ax
+		}
+	}
+	if (flags & 16) {
+		__asm {
+			fld tbyte ptr g_0088f404
+			fstp temp
+			fwait
+		}
+	}
+	if (flags & 4) {
+		__asm {
+			fldz
+			fld1
+			fdivrp st(1), st(0)
+			fstp st(0)
+			fwait
+		}
+	}
+	if (flags & 32) {
+		__asm {
+			fldpi
+			fstp temp
+			fwait
+		}
+	}
+}
