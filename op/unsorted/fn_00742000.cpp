@@ -205,3 +205,90 @@ D fn_00742238()
 	default: return D(1);
 	}
 }
+
+
+// FUNCTION: STARFLEETOP 0x00742e66
+int fn_00742e66()
+{
+	int flags = 0;
+	if (*g_00c800fc == '_') {
+		++g_00c800fc;
+		flags |= 0x4000;
+	}
+	char code = *g_00c800fc;
+	if (code >= 'A' && code <= 'Z') {
+		int index = code - 'A';
+		++g_00c800fc;
+		flags |= 0x8000;
+		if (index & 1) flags |= 0x2000;
+		else flags &= ~0x2000;
+		if (index >= 24) return flags;
+		if (flags & 0x8000) flags = (flags & ~0x1800) | 0x800;
+		else flags &= ~0x6000;
+		switch (index & 0x18) {
+		case 0: flags = flags & 0x8000 ? (flags & ~0xc0) | 0x40 : (flags & ~0x1800) | 0x800; break;
+		case 8: flags = flags & 0x8000 ? (flags & ~0xc0) | 0x80 : (flags & ~0x1800) | 0x1000; break;
+		case 16: if (flags & 0x8000) flags &= ~0xc0; else flags &= ~0x1800; break;
+		default: return 0xffff;
+		}
+		switch (index & 6) {
+		case 0: break;
+		case 2: flags = flags & 0x8000 ? (flags & ~0x700) | 0x200 : flags & ~0x6000; break;
+		case 4: flags = (flags & ~0x700) | 0x100; break;
+		case 6: flags = (flags & ~0x700) | 0x400; break;
+		default: return 0xffff;
+		}
+		return flags;
+	}
+	if (code == '$') {
+		code = *++g_00c800fc;
+		switch (code) {
+		case 0: flags = 0xfffe; break;
+		case 'A': flags = (flags & ~0xb00) | 0x9000; break;
+		case 'B': flags |= 0x9800; break;
+		case 'D': flags = (flags & ~0xb00) | 0x9100; break;
+		case 'E': flags = (flags & ~0xb00) | 0x9200; break;
+		case '0': case '1': case '2': case '3': case '4': case '5': {
+			int index = code - '0';
+			flags |= 0x8000;
+			flags = flags & 0x8000 ? (flags & ~0x1800) | 0x800 : flags & ~0x6000;
+			flags = (flags & ~0x700) | 0x500;
+			if (index & 1) flags |= 0x2000;
+			else flags &= ~0x2000;
+			switch (index & 6) {
+			case 0: flags = flags & 0x8000 ? (flags & ~0xc0) | 0x40 : (flags & ~0x1800) | 0x800; break;
+			case 2: flags = flags & 0x8000 ? (flags & ~0xc0) | 0x80 : (flags & ~0x1800) | 0x1000; break;
+			case 4: if (flags & 0x8000) flags &= ~0xc0; else flags &= ~0x1800; break;
+			default: return 0xffff;
+			}
+			break;
+		}
+		default: return 0xffff;
+		}
+		++g_00c800fc;
+		return flags;
+	}
+	if (code < '0' || code > '8') return code ? 0xffff : 0xfffe;
+	++g_00c800fc;
+	flags &= ~0x8000;
+	switch (code - '0') {
+	case 0:
+		flags = flags & 0x8000 ? (flags & ~0x700) | 0x200 : flags & ~0x6000;
+		return flags & 0x8000 ? (flags & ~0xc0) | 0x40 : (flags & ~0x1800) | 0x800;
+	case 1:
+		flags = flags & 0x8000 ? (flags & ~0x700) | 0x200 : flags & ~0x6000;
+		return flags & 0x8000 ? (flags & ~0xc0) | 0x80 : (flags & ~0x1800) | 0x1000;
+	case 2:
+		flags = flags & 0x8000 ? (flags & ~0x700) | 0x200 : flags & ~0x6000;
+		if (flags & 0x8000) flags &= ~0xc0; else flags &= ~0x1800;
+		return flags;
+	case 3: flags = (flags & ~0x6000) | 0x4000; break;
+	case 5: flags = (flags & ~0x7800) | 0x6000; break;
+	case 4: flags = (flags & ~0x6000) | 0x2000; break;
+	case 6: flags = (flags & ~0x7800) | 0x6800; break;
+	case 7: flags = (flags & ~0x7800) | 0x7000; break;
+	case 8: flags = flags | 0x7800; break;
+	default: return 0xffff;
+	}
+	return flags;
+}
