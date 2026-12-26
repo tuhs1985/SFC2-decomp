@@ -147,3 +147,27 @@ D fn_007431f6()
 		name = D(2) + "::" + name;
 	return name;
 }
+
+// FUNCTION: STARFLEETOP 0x007432d3
+D fn_007432d3()
+{
+	if (*g_00c800fc) {
+		int code = *g_00c800fc++ - 'A';
+		if ((unsigned)code <= 10) {
+			D result;
+			if (~g_00c8010c & 2) {
+				switch (code & ~1) {
+				case 0: result.fn_00745172(fn_007449f0(1)); break;
+				case 2: result.fn_00745172(fn_007449f0(2)); break;
+				case 4: result.fn_00745172(fn_007449f0(4)); break;
+				case 6: result.fn_00745172(fn_007449f0(3)); break;
+				case 8: result.fn_00745172(fn_007449f0(5)); break;
+				case 12: result.fn_00745172(fn_007449f0(6)); break;
+				}
+			}
+			return result;
+		} else
+			return D(1);
+	} else
+		return D(2);
+}
