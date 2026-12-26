@@ -129,3 +129,21 @@ D fn_00743166()
 	name.fn_00744fd4(") ");
 	return name;
 }
+
+// FUNCTION: STARFLEETOP 0x007431f6
+D fn_007431f6()
+{
+	D name;
+	name = fn_00741758();
+	if (!(name.flags & 15) && *g_00c800fc && *g_00c800fc != '@')
+		name = fn_00741bbb() + "::" + name;
+	if (*g_00c800fc == '@')
+		++g_00c800fc;
+	else if (*g_00c800fc)
+		name.fn_007451ed(1);
+	else if (name.fn_00744d09())
+		name.fn_007451ed(2);
+	else
+		name = D(2) + "::" + name;
+	return name;
+}
