@@ -21,3 +21,14 @@ int fn_0073d5b7(FILE *stream)
 }
 
 #include <stdio.h>
+
+// FUNCTION: STARFLEETOP 0x0073d5d1
+void fn_0073d5d1(int ch, FILE *stream)
+{
+	if (ch != EOF)
+		ungetc(ch, stream);
+}
+
+#include <stdio.h>
+#include <ctype.h>
+int fn_0073d5b7(FILE *stream);
