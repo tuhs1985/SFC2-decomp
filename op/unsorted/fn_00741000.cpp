@@ -577,3 +577,29 @@ D fn_00741e8c()
 		return D(1);
 	return D(value);
 }
+
+// FUNCTION: STARFLEETOP 0x00741f07
+unsigned long fn_00741f07()
+{
+	unsigned long value;
+	if (!*g_00c800fc) {
+		value = 0;
+		goto done;
+	}
+	if (*g_00c800fc >= '0' && *g_00c800fc <= '9')
+		return *g_00c800fc++ - '0' + 1;
+	value = 0;
+	while (*g_00c800fc != '@') {
+		if (!*g_00c800fc) {
+			value = 0;
+			goto done;
+		}
+		if (*g_00c800fc < 'A' || *g_00c800fc > 'P')
+			return (unsigned long)-1;
+		value = (value << 4) + (*g_00c800fc++ - 'A');
+	}
+	if (*g_00c800fc++ != '@')
+		return (unsigned long)-1;
+done:
+	return value;
+}
