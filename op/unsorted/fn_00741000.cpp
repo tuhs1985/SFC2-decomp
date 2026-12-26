@@ -334,3 +334,42 @@ char *Replicator::fn_007414d6()
 		text.fn_00744db5(g_00c80104, g_00c80108);
 	return g_00c80104;
 }
+
+// FUNCTION: STARFLEETOP 0x007415e1
+D fn_007415e1()
+{
+	if (g_00c8010c & 0x2000) {
+		g_00c8010c &= ~0x2000;
+		D type = fn_007433a1(0);
+		g_00c8010c |= 0x2000;
+		return type;
+	}
+	if (*g_00c800fc == '?') {
+		++g_00c800fc;
+		D name = fn_0074172e();
+		int special = name.fn_00744d1e();
+		if (name.fn_00744cf5()) {
+			if (*g_00c800fc && *g_00c800fc != '@') {
+				D scope = fn_00741bbb();
+				if (!scope.fn_00744d09())
+					name = scope + "::" + name;
+			}
+			if (special && !name.fn_00744d09())
+				name.flags |= 32;
+			if (!name.fn_00744d09()) {
+				if (*g_00c800fc && *g_00c800fc != '@')
+					return D(1);
+				if (*g_00c800fc)
+					++g_00c800fc;
+				if ((g_00c8010c & 0x1000) && !special)
+					fn_007423e6(D());
+				else
+					return fn_007423e6(name);
+			}
+		}
+		return name;
+	}
+	if (*g_00c800fc)
+		return D(1);
+	return D(2);
+}
