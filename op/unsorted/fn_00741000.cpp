@@ -282,3 +282,26 @@ char *fn_007413f0(char *dest, int number)
 	*dest++ = (char)('0' + number % 10);
 	return dest;
 }
+
+// FUNCTION: STARFLEETOP 0x00741418
+char *fn_00741418(char *buf, const char *src, int n, void *(__cdecl *alloc)(unsigned), void (__cdecl *release)(void *), unsigned short flags)
+{
+	if (!alloc)
+		return 0;
+	g_00c800e0.alloc = alloc;
+	g_00c800e0.release = release;
+	g_00c800e0.current = g_00c800e0.head = g_00c800e0.end = 0;
+	Names tables[2];
+	tables[0].fn_00745301();
+	tables[1].fn_00745301();
+	g_00c800fc = g_00c80100 = src;
+	g_00c80108 = n;
+	g_00c80110 = 0;
+	g_00c80104 = buf;
+	g_00c800f4 = &tables[1];
+	g_00c800d8 = &tables[0];
+	g_00c8010c = flags;
+	char *result = tables[0].fn_007414d6();
+	g_00c800e0.fn_007414b3();
+	return result;
+}
