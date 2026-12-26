@@ -235,3 +235,26 @@ D fn_00743455(const D &arg)
 	default: return fn_0074379d(arg);
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x007435a7
+D fn_007435a7()
+{
+	switch (*g_00c800fc) {
+	case 'X': ++g_00c800fc; return D("void");
+	case 'Z': ++g_00c800fc; return D("...");
+	default: {
+		D list = fn_0074363f();
+		if (!(list.flags & 15) && *g_00c800fc) {
+			switch (*g_00c800fc) {
+			case '@': ++g_00c800fc; break;
+			case 'Z': {
+				++g_00c800fc;
+				return D(list + ",...");
+			}
+			default: return D(1);
+			}
+		}
+		return list;
+	}
+	}
+}
