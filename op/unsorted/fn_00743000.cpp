@@ -402,3 +402,28 @@ D fn_00743ada()
 	}
 	return name;
 }
+
+// FUNCTION: STARFLEETOP 0x00743bd7
+D fn_00743bd7()
+{
+	D name;
+	if (*g_00c800fc) {
+		switch (*g_00c800fc) {
+		case '0': case '1': name.fn_00745172("char "); break;
+		case '2': case '3': name.fn_00745172("short "); break;
+		case '4': break;
+		case '5': name.fn_00745172("int "); break;
+		case '6': case '7': name.fn_00745172("long "); break;
+		default: return D(1);
+		}
+		switch (*g_00c800fc++) {
+		case '1': case '3': case '5': case '7':
+			{
+			D result = D("unsigned ") + name;
+			name = result;
+			}
+		}
+		return name;
+	}
+	return D(2);
+}
