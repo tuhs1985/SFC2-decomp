@@ -225,3 +225,19 @@ int fn_0073f614()
 }
 
 // MATCH-ONLY: update the masked bits of the x87 control word.
+// FUNCTION: STARFLEETOP 0x0073f623
+int fn_0073f623(int value, int mask)
+{
+	short previous[2];
+	__asm {
+		fstcw word ptr previous
+	}
+	int changes = mask;
+	short current = (~changes & previous[0]) | (changes & value);
+	__asm {
+		fldcw word ptr current
+	}
+	return previous[0];
+}
+
+// MATCH-ONLY: raise the selected x87 exceptions with the original extended precision operands.
