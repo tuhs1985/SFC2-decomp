@@ -373,3 +373,32 @@ D fn_0074379d(const D &arg)
 	}
 	return 2 + arg;
 }
+
+// FUNCTION: STARFLEETOP 0x00743ada
+D fn_00743ada()
+{
+	int show = (~g_00c8010c & 0x8000) && !(g_00c8010c & 0x1000);
+	D kind;
+	switch (*g_00c800fc++) {
+	case 'T': kind.fn_00745172("union "); break;
+	case 'U': kind.fn_00745172("struct "); break;
+	case 'V': kind.fn_00745172("class "); break;
+	case 'W': {
+		show = !(g_00c8010c & 0x8000);
+		D value = D("enum ") + fn_00743bd7();
+		kind = value;
+		break;
+	}
+	case 0:
+		--g_00c800fc;
+		return D("nknown ecsu'");
+	}
+	D name;
+	if (show)
+		name = kind;
+	{
+		D scope = fn_007431f6();
+		name += scope;
+	}
+	return name;
+}
