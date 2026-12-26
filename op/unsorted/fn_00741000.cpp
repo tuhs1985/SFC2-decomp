@@ -202,3 +202,40 @@ int fn_0074103a(void *block)
 done:
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x007411e6
+void fn_007411e6(int start, int relative, int year, int month, int week, int weekday,
+	int date, int hour, int minute, int second, int millis)
+{
+	int day;
+	if (relative == 1) {
+		day = (!(year & 3) ? g_0088f7b4[month] : g_0088f7e8[month]) + 1;
+		int first = (year * 365 + day + ((year - 1) >> 2) - 0x63db) % 7;
+		if (first <= weekday)
+			day += week * 7 - first + weekday - 7;
+		else
+			day += week * 7 - first + weekday;
+		if (week == 5 && day > (!(year & 3) ? g_0088f7b4[month + 1] : g_0088f7e8[month + 1]))
+			day -= 7;
+	} else {
+		if (!(year & 3)) day = g_0088f7b4[month];
+		else day = g_0088f7e8[month];
+		day += date;
+	}
+	if (start == 1) {
+		g_0088f67c = day;
+		g_0088f678 = year;
+		g_0088f680 = ((hour * 60 + minute) * 60 + second) * 1000 + millis;
+	} else {
+		g_0088f68c = day;
+		g_0088f690 = ((hour * 60 + minute) * 60 + g_0088f5ec + second) * 1000 + millis;
+		if (g_0088f690 < 0) {
+			g_0088f690 += 86400000;
+			--g_0088f68c;
+		} else if (g_0088f690 >= 86400000) {
+			g_0088f690 -= 86400000;
+			++g_0088f68c;
+		}
+		g_0088f688 = year;
+	}
+}
