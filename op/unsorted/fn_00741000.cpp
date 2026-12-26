@@ -373,3 +373,13 @@ D fn_007415e1()
 		return D(1);
 	return D(2);
 }
+
+// FUNCTION: STARFLEETOP 0x0074172e
+D fn_0074172e()
+{
+	if (*g_00c800fc == '?') {
+		++g_00c800fc;
+		return fn_00741811();
+	}
+	return fn_00741758();
+}
