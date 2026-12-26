@@ -507,3 +507,418 @@ void fn_0073cb4e()
 {
 	SetUnhandledExceptionFilter(g_00c7ffbc);
 }
+
+// FUNCTION: STARFLEETOP 0x0073cb5b
+int fn_0073cb5b(FILE *stream, const unsigned char *format, va_list args)
+{
+	char converted = 0;
+	int count = 0;
+	int assigned = 0;
+	// HYPOTHESIS: an empty format or leading %n can test ch before the first read.
+	int ch;
+	while (*format) {
+		if ((g_0088eddc > 1 ? fn_0073a6d1(*format, 8) : g_0088ebd0[*format] & 8)) {
+			--count;
+			fn_0073d5d1(fn_0073d5e8(&count, stream), stream);
+			while (isspace(*++format))
+				;
+		}
+		if (*format == '%') {
+			unsigned int value;
+			unsigned __int64 big;
+			unsigned char last;
+			char invert, negative, suppress, done, useWide;
+			signed char wide;
+			int digits, limited, width, large;
+			char size;
+			last = 0;
+			invert = 0;
+			negative = 0;
+			suppress = 0;
+			done = 0;
+			useWide = 0;
+			value = 0;
+			wide = 0;
+			digits = 0;
+			limited = 0;
+			width = 0;
+			size = 1;
+			large = 0;
+			do {
+				int modifier = *++format;
+				if (g_0088eddc > 1 ? fn_0073a6d1((unsigned char)modifier, 4) : g_0088ebd0[(unsigned char)modifier] & 4) {
+					++limited;
+					width = width * 10 + modifier - '0';
+				} else {
+					switch (modifier) {
+					case 'F':
+					case 'N':
+						break;
+					case '*':
+						++suppress;
+						break;
+					case 'L':
+						++size;
+						break;
+					case 'I':
+						if (format[1] == '6' && format[2] == '4') {
+							++large;
+							big = 0;
+							format += 2;
+							break;
+						}
+					default:
+						++done;
+						break;
+					case 'l':
+						++size;
+					case 'w':
+						++wide;
+						break;
+					case 'h':
+						--size;
+						--wide;
+						break;
+					}
+				}
+			} while (!done);
+			va_list saved;
+			// HYPOTHESIS: suppressed scans compare the prior cursor even if never assigned.
+			char *dest;
+			if (!suppress) {
+				saved = args;
+				dest = va_arg(args, char *);
+			}
+			done = 0;
+			if (!wide)
+				wide = *format == 'S' || *format == 'C' ? 1 : -1;
+			int type = *format | 0x20;
+			if (type != 'n')
+				ch = type == 'c' || type == '{' ? (++count, fn_0073d5b7(stream)) : fn_0073d5e8(&count, stream);
+			if (limited && !width) {
+				--count;
+				fn_0073d5d1(ch, stream);
+				goto stop;
+			}
+			const unsigned char *set;
+			switch (type) {
+			case 'n':
+				value = count;
+				if (!suppress)
+					goto store;
+				break;
+			case 'i':
+				type = 'd';
+			case 'x':
+				if (ch == '-')
+					negative = 1;
+				if (ch == '-' || ch == '+') {
+					if (!--width && limited)
+						done = 1;
+					else
+						ch = (++count, fn_0073d5b7(stream));
+				}
+				if (ch == '0') {
+					ch = (++count, fn_0073d5b7(stream));
+					if ((char)ch == 'x' || (char)ch == 'X') {
+						ch = (++count, fn_0073d5b7(stream));
+						type = 'x';
+					} else {
+						digits = 1;
+						if (type != 'x') {
+							type = 'o';
+						} else {
+							--count;
+							fn_0073d5d1(ch, stream);
+							ch = '0';
+						}
+					}
+				}
+				goto integral;
+			case 'e':
+			case 'f':
+			case 'g': {
+				char number[352];
+				char *p = number;
+				if (ch == '-')
+					*p++ = (char)ch;
+				if (ch == '-' || ch == '+') {
+					--width;
+					ch = (++count, fn_0073d5b7(stream));
+				}
+				if (!limited || width > 349)
+					width = 349;
+				while ((g_0088eddc > 1 ? fn_0073a6d1(ch, 4) : g_0088ebd0[ch] & 4) && width--) {
+					++digits;
+					*p++ = (char)ch;
+					ch = (++count, fn_0073d5b7(stream));
+				}
+				if (g_0088ede0 == (char)ch && width--) {
+					ch = (++count, fn_0073d5b7(stream));
+					*p++ = g_0088ede0;
+					while ((g_0088eddc > 1 ? fn_0073a6d1(ch, 4) : g_0088ebd0[ch] & 4) && width--) {
+						++digits;
+						*p++ = (char)ch;
+						ch = (++count, fn_0073d5b7(stream));
+					}
+				}
+				if (digits && (ch == 'e' || ch == 'E') && width--) {
+					*p++ = 'e';
+					ch = (++count, fn_0073d5b7(stream));
+					if (ch == '-')
+						*p++ = (char)ch;
+					if (ch == '-' || ch == '+') {
+						if (!width--)
+							width = 0;
+						else
+							ch = (++count, fn_0073d5b7(stream));
+					}
+					while ((g_0088eddc > 1 ? fn_0073a6d1(ch, 4) : g_0088ebd0[ch] & 4) && width--) {
+						++digits;
+						*p++ = (char)ch;
+						ch = (++count, fn_0073d5b7(stream));
+					}
+				}
+				--count;
+				fn_0073d5d1(ch, stream);
+				if (!digits)
+					goto stop;
+				if (!suppress) {
+					++assigned;
+					*p = 0;
+					g_0088f138(size - 1, dest, number);
+				}
+				break;
+			}
+			case 'c':
+				if (!limited) {
+					++width;
+					limited = 1;
+				}
+				if (wide > 0)
+					useWide = 1;
+				set = g_0088f160;
+				invert = -1;
+				goto scan;
+			case '{':
+				if (wide > 0)
+					useWide = 1;
+				set = ++format;
+				if (*set == '^') {
+					set = format + 1;
+					goto inverted;
+				}
+				goto scan;
+			case 's':
+				if (wide > 0)
+					useWide = 1;
+				set = g_0088f158;
+				invert = -1;
+				goto scan;
+			// MATCH-ONLY: a separate caret path retains the input cursor and the byte mask.
+			inverted:
+				invert = -1;
+			scan: {
+				char bits[32];
+				memset(bits, 0, 32);
+				if (type == '{' && *set == ']') {
+					last = *set++;
+					bits[11] = 0x20;
+				}
+				while (*set != ']') {
+					unsigned char c = *set++;
+					if (c == '-' && last && *set != ']') {
+						unsigned char limit = *set++;
+						if (last < limit)
+							c = limit;
+						else {
+							c = last;
+							last = limit;
+						}
+						if (last <= c) {
+							unsigned int i = last;
+							unsigned int span = (unsigned int)c - i + 1;
+							do {
+								bits[i >> 3] |= 1 << (i & 7);
+								++i;
+							} while (--span);
+						}
+						last = 0;
+					} else {
+						last = c;
+						bits[c >> 3] |= 1 << (c & 7);
+					}
+				}
+				if (!*set)
+					goto stop;
+				if (type == '{')
+					format = set;
+				unsigned int start = (unsigned int)dest;
+				--count;
+				fn_0073d5d1(ch, stream);
+				while (!limited || width--) {
+					ch = (++count, fn_0073d5b7(stream));
+					if (ch == EOF || !((bits[ch >> 3] ^ invert) & (1 << (ch & 7)))) {
+						--count;
+						fn_0073d5d1(ch, stream);
+						break;
+					}
+					if (!suppress) {
+						if (useWide) {
+							char pair[2];
+							pair[0] = (char)ch;
+							if (g_0088ebd0[(unsigned char)ch] & 0x8000)
+								pair[1] = (char)(++count, fn_0073d5b7(stream));
+							unsigned short w;
+							fn_00746e39(&w, pair, g_0088eddc);
+							*(unsigned short *)dest = w;
+							dest += 2;
+						} else {
+							*dest++ = (char)ch;
+						}
+					} else
+						++start;
+				}
+				if (start == (unsigned int)dest)
+					goto stop;
+				if (!suppress) {
+					++assigned;
+					if (type != 'c') {
+						if (useWide)
+							*(unsigned short *)dest = 0;
+						else
+							*dest = 0;
+					}
+				}
+				break;
+			}
+			case 'p':
+				size = 1;
+			case 'o':
+			case 'd':
+			case 'u':
+				if (ch == '-')
+					negative = 1;
+				if (ch == '-' || ch == '+') {
+					if (!--width && limited)
+						done = 1;
+					else
+						ch = (++count, fn_0073d5b7(stream));
+				}
+				integral:
+				if (large) {
+					while (!done) {
+						if (type == 'x') {
+							if (!(g_0088eddc > 1 ? fn_0073a6d1(ch, 128) : g_0088ebd0[ch] & 128))
+								break;
+							big <<= 4;
+							ch = fn_0073d580(ch);
+						} else {
+							if (!(g_0088eddc > 1 ? fn_0073a6d1(ch, 4) : g_0088ebd0[ch] & 4))
+								break;
+							if (type == 'o') {
+								if (ch >= '8')
+									break;
+								big <<= 3;
+							} else
+								big *= 10;
+						}
+						++digits;
+						big += ch - '0';
+						if (limited && !--width)
+							done = 1;
+						else
+							ch = (++count, fn_0073d5b7(stream));
+					}
+					if (!done) {
+						--count;
+						fn_0073d5d1(ch, stream);
+					}
+					if (negative)
+						big = 0 - big;
+				} else {
+					while (!done) {
+						if (type != 'x' && type != 'p') {
+							if (!(g_0088eddc > 1 ? fn_0073a6d1(ch, 4) : g_0088ebd0[ch] & 4))
+								break;
+							if (type == 'o') {
+								if (ch >= '8')
+									break;
+								value <<= 3;
+							} else
+								value *= 10;
+						} else {
+							if (!(g_0088eddc > 1 ? fn_0073a6d1(ch, 128) : g_0088ebd0[ch] & 128))
+								break;
+							value <<= 4;
+							ch = fn_0073d580(ch);
+						}
+						++digits;
+						value += ch - '0';
+						if (limited && !--width)
+							done = 1;
+						else
+							ch = (++count, fn_0073d5b7(stream));
+					}
+					if (!done) {
+						--count;
+						fn_0073d5d1(ch, stream);
+					}
+					if (negative)
+						value = 0 - value;
+				}
+				if (type == 'F')
+					digits = 0;
+				if (!digits)
+					goto stop;
+				if (!suppress) {
+					++assigned;
+			store:
+					if (large)
+						*(unsigned __int64 *)dest = big;
+					else if (size)
+						*(int *)dest = (int)value;
+					else
+						*(short *)dest = (short)value;
+				}
+				break;
+			default:
+				if (*format != ch) {
+					--count;
+					fn_0073d5d1(ch, stream);
+					goto stop;
+				}
+				--converted;
+				if (!suppress)
+					args = saved;
+				break;
+			}
+			++converted;
+			++format;
+		} else {
+			ch = (++count, fn_0073d5b7(stream));
+			if (*format++ != ch) {
+				--count;
+				fn_0073d5d1(ch, stream);
+				break;
+			}
+			if (g_0088ebd0[(unsigned char)ch] & 0x8000) {
+				int second = (++count, fn_0073d5b7(stream));
+				if (*format++ != second) {
+					--count;
+					fn_0073d5d1(second, stream);
+					--count;
+					fn_0073d5d1(ch, stream);
+					break;
+				}
+				--count;
+			}
+		}
+		if (ch == EOF && (*format != '%' || format[1] != 'n'))
+			break;
+	}
+stop:
+	if (ch == EOF)
+		return !assigned && !converted ? EOF : assigned;
+	return assigned;
+}
