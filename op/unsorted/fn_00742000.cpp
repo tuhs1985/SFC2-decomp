@@ -162,3 +162,46 @@ D fn_0074207a()
 	}
 	return list;
 }
+
+// FUNCTION: STARFLEETOP 0x00742238
+D fn_00742238()
+{
+	switch (*g_00c800fc++) {
+	case 0: --g_00c800fc; return D(2);
+	case '0': return fn_00741e36();
+	case '1':
+		if (*g_00c800fc == '@') {
+			++g_00c800fc;
+			return D("NULL");
+		}
+		return D("&") + fn_007415e1();
+	case '2': {
+		D value = fn_00741e36();
+		D exponent = fn_00741e36();
+		if (!value.fn_00744cf5() || !exponent.fn_00744cf5())
+			return D(2);
+		char buf[100];
+		if (!value.fn_00744db5(buf + 1, 100))
+			return D(1);
+		buf[0] = buf[1];
+		if (buf[0] == '-') {
+			buf[1] = buf[2];
+			buf[2] = '.';
+		} else
+			buf[1] = '.';
+		return D(buf) + 'e' + exponent;
+	}
+	case 'D': {
+		D value = fn_00741e36();
+		if (g_00c8010c & 0x4000) {
+			char index[16];
+			value.fn_00744db5(index, 16);
+			const char *name = g_00c80110(fn_0073641f(index));
+			if (name)
+				return D(name);
+		}
+		return "`template-parameter" + value + "'";
+	}
+	default: return D(1);
+	}
+}
