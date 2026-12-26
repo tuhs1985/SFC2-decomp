@@ -287,3 +287,17 @@ D fn_0074363f()
 	}
 	return list;
 }
+
+// FUNCTION: STARFLEETOP 0x00743717
+D fn_00743717()
+{
+	if (*g_00c800fc) {
+		if (*g_00c800fc == 'Z') {
+			return (++g_00c800fc, D());
+		} else {
+			D list = D(" throw(") + fn_007435a7();
+			return list + ')';
+		}
+	}
+	return D(" throw(") + 2 + ')';
+}
