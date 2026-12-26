@@ -406,3 +406,80 @@ D fn_00741758()
 		return name;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00741811
+D fn_00741811()
+{
+	D name, extra;
+	int conversion = 0;
+	switch (*g_00c800fc++) {
+	case 0: --g_00c800fc; return D(2);
+	case '0': case '1': {
+		const char *saved = g_00c800fc;
+		name = fn_00741758();
+		g_00c800fc = saved;
+		if (!name.fn_00744d09() && g_00c800fc[-1] == '1')
+			name = '~' + name;
+		return name;
+	}
+	case '2': case '3': case '4': case '5': case '6': case '7': case '8': case '9':
+		name.fn_00745172(g_007bc0dc[g_00c800fc[-1] - '2']);
+		break;
+	case 'B': conversion = 1;
+	case 'A': case 'C': case 'D': case 'E': case 'F': case 'G': case 'H': case 'I':
+	case 'J': case 'K': case 'L': case 'M': case 'N': case 'O': case 'P': case 'Q':
+	case 'R': case 'S': case 'T': case 'U': case 'V': case 'W': case 'X': case 'Y': case 'Z':
+		name.fn_00745172(g_007bc0dc[g_00c800fc[-1] - 'A' + 8]);
+		break;
+	case '_':
+		switch (*g_00c800fc++) {
+		case 0: --g_00c800fc; return D(2);
+		case '0': case '1': case '2': case '3': case '4': case '5': case '6':
+			name.fn_00745172(g_007bc164[g_00c800fc[-1] - '0']);
+			break;
+		case '7': case '8': case '9':
+			return D(g_007bc164[g_00c800fc[-1] - '0']);
+		case 'A': case 'B': case 'C': case 'D': case 'E': case 'F': case 'G': case 'H': case 'I':
+		case 'J': case 'L': case 'M': case 'N': case 'O': case 'S': case 'T': case 'X': case 'Y':
+			return D(g_007bc164[g_00c800fc[-1] - 'A' + 10]);
+		case 'P':
+			name.fn_00745172(g_007bc164[g_00c800fc[-1] - 'A' + 10]);
+			extra = fn_00741811();
+			if (!extra.fn_00744d09() && extra.fn_00744d39())
+				return D(1);
+			return name + extra;
+		case 'R':
+			name.fn_00745172(g_007bc164[g_00c800fc[-1] - 'A' + 10]);
+			extra.fn_00745172(g_007bc1f4[*g_00c800fc - '0']);
+			switch (*g_00c800fc++) {
+			case '0': {
+				D type = fn_007433a1(0);
+				return type + ' ' + name + extra;
+			}
+			case '1': {
+				D info = name + extra;
+				info += fn_00741e36() + ',';
+				info += fn_00741e36() + ',';
+				info += fn_00741e36() + ',';
+				info += fn_00741e8c() + ')';
+				return info + '\'';
+			}
+			case '2': case '3': case '4': return name + extra;
+			default: --g_00c800fc; return D(2);
+			}
+		case 'U': case 'V':
+			name.fn_00745172(g_007bc164[g_00c800fc[-1] - 'A' + 10]);
+			break;
+		case 'Q': break;
+		default: return D(1);
+		}
+		break;
+	default: return D(1);
+	}
+	if (conversion) {
+		if (!name.fn_00744d09())
+			name.flags |= 32;
+	} else if (!name.fn_00744d09())
+		name = "operator" + name;
+	return name;
+}
