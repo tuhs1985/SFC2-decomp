@@ -258,3 +258,32 @@ D fn_007435a7()
 	}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0074363f
+D fn_0074363f()
+{
+	int first = 1;
+	D list;
+	while (!(list.flags & 15) && *g_00c800fc != '@' && *g_00c800fc != 'Z') {
+		if (first)
+			first = 0;
+		else
+			list.fn_00744f6f(',');
+		if (!*g_00c800fc) {
+			list.fn_007450a4(2);
+			break;
+		}
+		int index = *g_00c800fc - '0';
+		if (index >= 0 && index <= 9) {
+			++g_00c800fc;
+			list += (*g_00c800d8)[index];
+		} else {
+			const char *start = g_00c800fc;
+			D arg = fn_00743455(D());
+			if (g_00c800fc - start > 1 && g_00c800d8->last != 9)
+				*g_00c800d8 += arg;
+			list += arg;
+		}
+	}
+	return list;
+}
