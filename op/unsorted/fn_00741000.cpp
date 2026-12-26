@@ -153,3 +153,52 @@ int fn_00741019(void *block)
 	fn_0073b191(11);
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x0074103a
+int fn_0074103a(void *block)
+{
+	int result, day, millis;
+	const struct tm *time;
+	if (!g_0088f5e8)
+		{ result = 0; goto done; }
+	time = (const struct tm *)block;
+	if (time->tm_year != g_0088f678 || time->tm_year != g_0088f688) {
+		if (g_00c80000) {
+			const SYSTEMTIME *d = &g_00c800a0;
+			if (!d->wYear)
+				fn_007411e6(1, 1, time->tm_year, d->wMonth, d->wDay, d->wDayOfWeek, 0,
+						d->wHour, d->wMinute, d->wSecond, d->wMilliseconds);
+			else
+				fn_007411e6(1, 0, time->tm_year, d->wMonth, 0, 0, d->wDay,
+						d->wHour, d->wMinute, d->wSecond, d->wMilliseconds);
+			d = &g_00c8004c;
+			if (!d->wYear)
+				fn_007411e6(0, 1, time->tm_year, d->wMonth, d->wDay, d->wDayOfWeek, 0,
+						d->wHour, d->wMinute, d->wSecond, d->wMilliseconds);
+			else
+				fn_007411e6(0, 0, time->tm_year, d->wMonth, 0, 0, d->wDay,
+						d->wHour, d->wMinute, d->wSecond, d->wMilliseconds);
+		} else {
+			fn_007411e6(1, 1, time->tm_year, 4, 1, 0, 0, 2, 0, 0, 0);
+			fn_007411e6(0, 1, time->tm_year, 10, 5, 0, 0, 2, 0, 0, 0);
+		}
+	}
+	day = time->tm_yday;
+	if (g_0088f67c < g_0088f68c) {
+		if (day < g_0088f67c || day > g_0088f68c)
+			{ result = 0; goto done; }
+		if (day > g_0088f67c && day < g_0088f68c)
+			{ result = 1; goto done; }
+	} else {
+		if (day < g_0088f68c || day > g_0088f67c)
+			{ result = 1; goto done; }
+		if (day > g_0088f68c && day < g_0088f67c)
+			{ result = 0; goto done; }
+	}
+	millis = ((time->tm_hour * 60 + time->tm_min) * 60 + time->tm_sec) * 1000;
+	if (day == g_0088f67c)
+		{ result = millis >= g_0088f680; goto done; }
+	{ result = millis < g_0088f690; goto done; }
+done:
+	return result;
+}
