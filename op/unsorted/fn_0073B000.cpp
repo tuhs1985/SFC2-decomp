@@ -92,3 +92,9 @@ int fn_0073b002()
 {
 	return g_00c7ff10;
 }
+
+// FUNCTION: STARFLEETOP 0x0073b008
+int fn_0073b008()
+{
+	return g_00c80224;
+}
