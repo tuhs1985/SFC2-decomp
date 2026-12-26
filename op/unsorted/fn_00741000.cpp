@@ -545,3 +545,15 @@ D fn_00741bbb()
 		name = D(2) + "::" + name;
 	return name;
 }
+
+// FUNCTION: STARFLEETOP 0x00741e36
+D fn_00741e36()
+{
+	if (!*g_00c800fc)
+		return D(2);
+	if (*g_00c800fc == '?') {
+		++g_00c800fc;
+		return D('-') + fn_00741e8c();
+	}
+	return fn_00741e8c();
+}
