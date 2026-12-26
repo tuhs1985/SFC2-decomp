@@ -305,3 +305,32 @@ char *fn_00741418(char *buf, const char *src, int n, void *(__cdecl *alloc)(unsi
 	g_00c800e0.fn_007414b3();
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x007414d6
+char *Replicator::fn_007414d6()
+{
+	D name, text;
+	if (g_00c80100) {
+		if (g_00c80100[0] == '?' && g_00c80100[1] == '@') {
+			g_00c800fc += 2;
+			D cv = D("CV: ") + fn_007415e1();
+			name = cv;
+		} else if (g_00c80100[0] == '?' && g_00c80100[1] == '$')
+			name = fn_00741f6a();
+		else
+			name = fn_007415e1();
+	}
+	if ((name.flags & 15) == 3)
+		return 0;
+	if ((*g_00c800fc && !(g_00c8010c & 0x1000)) || (name.flags & 15) == 1)
+		text.fn_00745172(g_00c80100);
+	else
+		text = name;
+	if (!g_00c80104) {
+		g_00c80108 = text.fn_00744d54() + 1;
+		g_00c80104 = (char *)g_00c800e0.fn_00744a09(g_00c80108, 1);
+	}
+	if (g_00c80104)
+		text.fn_00744db5(g_00c80104, g_00c80108);
+	return g_00c80104;
+}
