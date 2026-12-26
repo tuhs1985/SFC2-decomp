@@ -286,3 +286,22 @@ void fn_0073f646(int flags)
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0073f849
+int fn_0073f849(int codePage)
+{
+	g_00c7fff8 = 0;
+	if (codePage == -2) {
+		g_00c7fff8 = 1;
+		return GetOEMCP();
+	}
+	if (codePage == -3) {
+		g_00c7fff8 = 1;
+		return GetACP();
+	}
+	if (codePage == -4) {
+		g_00c7fff8 = 1;
+		return g_00c7ffec;
+	}
+	return codePage;
+}
