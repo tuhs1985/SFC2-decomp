@@ -181,3 +181,22 @@ D fn_0074336f(D *name)
 	}
 	return fn_007433a1(name);
 }
+
+// FUNCTION: STARFLEETOP 0x007433a1
+D fn_007433a1(D *arg)
+{
+	D name(arg);
+	switch (*g_00c800fc) {
+	case 0: return 2 + name;
+	case 'X':
+		++g_00c800fc;
+		if (name.fn_00744d09())
+			return D("void");
+		return "void " + name;
+	case '?':
+		++g_00c800fc;
+		name = fn_0074414b(name, 0, D(), 0);
+	default:
+		return fn_00743455(name);
+	}
+}
