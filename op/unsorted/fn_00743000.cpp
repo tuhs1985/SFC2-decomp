@@ -1,6 +1,131 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00743000.cpp
-// Functions: 0x00743166 to 0x00743cb0, 13 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include <new>
+// Private ABI hypotheses, derived from ECX use, stack cleanup, and the 8-byte temporaries.
+class DName;
+typedef DName D;
+class DName {
+public:
+	DName() throw(); // HYPOTHESIS: the default constructor clears the node and the low seven flag bits without a call.
+	DName(char);
+	DName(const D *);
+	DName(const char **, char);
+	DName(const DName &);
+	DName(const char *);
+	DName(int);
+	DName(unsigned);
+	DName operator+(const DName &) const;
+	DName operator+(const char *) const;
+	DName operator+(char) const;
+	DName operator+(int) const;
+	DName &operator=(const DName &);
+	DName &operator+=(const DName &);
+	void *node;
+	unsigned flags;
+	D *fn_00744a90();
+	D *fn_00744a9a(char);
+	D *fn_00744abd(const D *);
+	D *fn_00744b09(const D *);
+	D *fn_00744b5f(const char *);
+	D *fn_00744b89(const char **, char);
+	D *fn_00744c43(unsigned);
+	D *fn_00744c93(int);
+	int fn_00744cf5();
+	int fn_00744d09() const;
+	int fn_00744d1e();
+	int fn_00744d39();
+	int fn_00744d54();
+	char fn_00744d7b();
+	char *fn_00744db5(char *, int);
+	D *fn_00744e4b(D *,char);
+	D *fn_00744e8a(D *,const char *);
+	D *fn_00744ec9(D *,const D *);
+	D *fn_00744f30(D *,int);
+	D *fn_00744f6f(char);
+	D *fn_00744fd4(const char *);
+	D *fn_007450a4(int);
+	D *fn_0074511d(const D *);
+	D *fn_0074511d(const D &);
+	D *fn_00745172(const char *);
+	D *fn_007451ed(int);
+};
+class Replicator {
+public:
+	int last;
+	D *items[10];
+	unsigned char fallback[16];
+	Replicator *fn_00745301();
+	char *fn_007414d6();
+	Replicator &operator+=(const D &);
+	const D &operator[](int) const;
+};
+typedef Replicator Names;
+struct Pool {
+	void *(__cdecl *alloc)(unsigned);
+	void (__cdecl *release)(void *);
+	void *head, *current, *end;
+	void fn_007414b3();
+	void *fn_00744a09(int,int);
+};
+extern Pool g_00c800e0;
+extern Names *g_00c800d8, *g_00c800f4, *g_00c800f8;
+extern const char *g_00c800fc, *g_00c80100;
+extern char *g_00c80104;
+extern int g_00c80108, g_00c8010c;
+extern const char *(__cdecl *g_00c80110)(int);
+
+const char *fn_007449f0(int);
+D fn_007415e1();
+D fn_0074172e();
+D fn_00741758();
+D fn_00741811();
+D fn_00741bbb();
+D fn_00741e36();
+D fn_00741e8c();
+D fn_00741f6a();
+D fn_0074207a();
+D fn_00742238();
+D fn_007423e6(const D &);
+D fn_00743166();
+D fn_007431f6();
+D fn_007432d3();
+D fn_0074336f(D *);
+D fn_007433a1(D *);
+D fn_00743455(const D &);
+D fn_007435a7();
+D fn_0074363f();
+D fn_00743717();
+D fn_0074379d(const D &);
+D fn_00743ada();
+D fn_00743bd7();
+D fn_00743cb0(const D &);
+D fn_00744016(const D &,const D &,int);
+D fn_0074414b(const D &,int,const D &,int);
+D fn_0074454d(const D &,int);
+
+D fn_0074472d();
+D fn_00744765();
+#include <stdlib.h>
+long fn_0073641f(const char *);
+extern const char *g_007bc0dc[], *g_007bc164[], *g_007bc1f4[];
+int fn_00742e66();
+D *fn_00744791(D *);
+D *fn_007447cb(D *,D *);
+D *fn_00744981(D *,D *);
+inline D operator+(int status, const D &tail) { return D(status) + tail; }
+inline D operator+(const char *text, const D &tail) { return D(text) + tail; }
+inline D operator+(char c, const D &tail) { return D(c) + tail; }
+
+// FUNCTION: STARFLEETOP 0x00743166
+D fn_00743166()
+{
+	D name(fn_007449f0(0));
+	if (*g_00c800fc) {
+		switch (*g_00c800fc++) {
+		case '0': name.fn_00744fd4("void"); break;
+		case '2': name += fn_007431f6(); break;
+		case '5': return D(1);
+		}
+	} else
+		name.fn_007450a4(2);
+	name.fn_00744fd4(") ");
+	return name;
+}
