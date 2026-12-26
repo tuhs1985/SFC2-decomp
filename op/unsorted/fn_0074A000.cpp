@@ -462,3 +462,47 @@ char *fn_0074a8fa()
 	}
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x0074a98f
+char **fn_0074a98f()
+{
+	char **names = g_00892158;
+	unsigned int size = 0;
+	int i;
+	for (i = 0; i < 7; i++)
+		size += strlen(names[i]) + strlen(names[i + 7]) + 2;
+	for (i = 0; i < 12; i++)
+		size += strlen(names[i+14]) + strlen(names[i + 26]) + 2;
+	size += strlen(names[39]) + strlen(names[38]) + 2;
+	size += strlen(names[40]) + 1;
+	size += strlen(names[41]) + 1;
+	size += strlen(names[42]) + 1;
+	char **copy = (char **)malloc(0xac + size);
+	if (copy) {
+		char *p = (char *)copy + 0xac;
+		memcpy(copy, g_00892158, 0xac);
+		for (i = 0; i < 7; i++) {
+			copy[i] = p;
+			p += strlen(fn_007364c0(p, names[i])) + 1;
+			copy[i + 7] = p;
+			p += strlen(fn_007364c0(p, names[i + 7])) + 1;
+		}
+		for (i = 0; i < 12; i++) {
+			copy[i+14] = p;
+			p += strlen(fn_007364c0(p, names[i+14])) + 1;
+			copy[i + 26] = p;
+			p += strlen(fn_007364c0(p, names[i + 26])) + 1;
+		}
+		copy[38] = p;
+		p += strlen(fn_007364c0(p, names[38])) + 1;
+		copy[39] = p;
+		p += strlen(fn_007364c0(p, names[39])) + 1;
+		copy[40] = p;
+		p += strlen(fn_007364c0(p, names[40])) + 1;
+		copy[41] = p;
+		p += strlen(fn_007364c0(p, names[41])) + 1;
+		// The original sets the last pointer without copying its string.
+		copy[42] = p;
+	}
+	return copy;
+}
