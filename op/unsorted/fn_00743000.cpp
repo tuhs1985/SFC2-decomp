@@ -427,3 +427,71 @@ D fn_00743bd7()
 	}
 	return D(2);
 }
+
+// FUNCTION: STARFLEETOP 0x00743cb0
+D fn_00743cb0(const D &arg)
+{
+	if (!*g_00c800fc)
+		return 2 + arg;
+	if ((*g_00c800fc < '6' || *g_00c800fc > '9') && *g_00c800fc != '_')
+		return D(1);
+	int kind = *g_00c800fc++ - '6';
+	if (kind == '_' - '6') {
+		if (*g_00c800fc) {
+			kind = *g_00c800fc++ - 'A' + 4;
+			if (kind < 4 || kind > 7)
+				kind = -1;
+		} else
+			return 2 + arg;
+	} else if (kind < 0 || kind > 3)
+		kind = -1;
+	if (kind == -1)
+		return D(1);
+	D qual;
+	D decl = arg;
+	if (kind & 2) {
+		decl = "::" + decl;
+		if (*g_00c800fc) {
+			decl = ' ' + fn_00741bbb() + decl;
+		} else
+			decl = 2 + decl;
+		if (*g_00c800fc) {
+			if (*g_00c800fc == '@') {
+				++g_00c800fc;
+				if ((g_00c8010c & 0x60) != 0x60)
+					qual = fn_00744765();
+				else
+					qual.fn_0074511d(fn_00744765());
+			} else
+				return D(1);
+		} else
+			return 2 + decl;
+	}
+	if (kind & 4) {
+		if (~g_00c8010c & 2) {
+			decl = ' ' + fn_00743166() + decl;
+		} else
+			decl.fn_0074511d(fn_00743166());
+	}
+	if (~g_00c8010c & 2)
+		decl = fn_007432d3() + decl;
+	else
+		decl.fn_0074511d(fn_007432d3());
+	if (!arg.fn_00744d09()) {
+		decl = '(' + decl + ')';
+	}
+	D *slot = new(g_00c800e0.fn_00744a09(sizeof(D), 0)) D;
+	D result = fn_0074336f(slot);
+	decl += '(' + fn_007435a7() + ')';
+	if ((g_00c8010c & 0x60) != 0x60 && (kind & 2))
+		decl += qual;
+	if (~g_00c8010c & 0x100)
+		decl += fn_00743717();
+	else
+		decl.fn_0074511d(fn_00743717());
+	if (slot) {
+		*slot = decl;
+		return result;
+	}
+	return D(3);
+}
