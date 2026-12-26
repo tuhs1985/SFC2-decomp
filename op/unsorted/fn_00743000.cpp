@@ -301,3 +301,75 @@ D fn_00743717()
 	}
 	return D(" throw(") + 2 + ')';
 }
+
+// FUNCTION: STARFLEETOP 0x0074379d
+D fn_0074379d(const D &arg)
+{
+	if (*g_00c800fc) {
+		unsigned char code = *g_00c800fc++, ext;
+		D name;
+		int ptr = -1;
+		switch (code) {
+		case 'C': case 'D': case 'E': name.fn_00745172("char"); break;
+		case 'F': case 'G': name.fn_00745172("short"); break;
+		case 'H': case 'I': name.fn_00745172("int"); break;
+		case 'J': case 'K': name.fn_00745172("long"); break;
+		case 'M': name.fn_00745172("float"); break;
+		case 'O': name.fn_00745172("long ");
+		case 'N': name.fn_00744fd4("double"); break;
+		case 'P': case 'Q': case 'R': case 'S': ptr = code & 3; break;
+		case '_':
+			switch (ext = *g_00c800fc++) {
+			case 'N': name.fn_00745172("bool"); break;
+			case 'D': case 'E': name.fn_00745172("__int8"); break;
+			case 'F': case 'G': name.fn_00745172("__int16"); break;
+			case 'H': case 'I': name.fn_00745172("__int32"); break;
+			case 'J': case 'K': name.fn_00745172("__int64"); break;
+			case 'L': case 'M': name.fn_00745172("__int128"); break;
+			case 'W': name.fn_00745172("wchar_t"); break;
+			default: name.fn_00745172("UNKNOWN");
+			}
+			break;
+		default:
+			--g_00c800fc;
+			name = fn_00743ada();
+			if (name.fn_00744d09())
+				return name;
+		}
+		if (ptr == -1) {
+			switch (code) {
+			case 'C': {
+				name = "signed " + name;
+				break;
+			}
+			case 'E': case 'G': case 'I': case 'K': {
+				name = "unsigned " + name;
+				break;
+			}
+			case '_':
+				switch (ext) {
+				case 'E': case 'G': case 'I': case 'K': case 'M': {
+					name = "unsigned " + name;
+					break;
+				}
+				}
+			}
+			if (!arg.fn_00744d09())
+				name += ' ' + arg;
+			return name;
+		} else {
+		D qualifier;
+		D decl = arg;
+		if (arg.fn_00744d09()) {
+			if (ptr & 1) {
+				qualifier.fn_00745172("const");
+				if (ptr & 2)
+					qualifier.fn_00744fd4(" volatile");
+			} else if (ptr & 2)
+				qualifier.fn_00745172("volatile");
+		}
+		return fn_00744016(qualifier, decl, 1);
+		}
+	}
+	return 2 + arg;
+}
