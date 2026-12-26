@@ -603,3 +603,32 @@ unsigned long fn_00741f07()
 done:
 	return value;
 }
+
+// FUNCTION: STARFLEETOP 0x00741f6a
+D fn_00741f6a()
+{
+	if (g_00c800fc[0] == '?' && g_00c800fc[1] == '$') {
+		g_00c800fc += 2;
+		Names *a = g_00c800d8, *b = g_00c800f4, *c = g_00c800f8;
+		Names args, names, params;
+		args.fn_00745301();
+		names.fn_00745301();
+		params.fn_00745301();
+		g_00c800d8 = &args;
+		g_00c800f4 = &names;
+		g_00c800f8 = &params;
+		D name = fn_00741758();
+		if (!name.fn_00744d09()) {
+			D part = D('<') + fn_0074207a();
+			name += part;
+			if (name.fn_00744d7b() == '>')
+				name.fn_00744f6f(' ');
+			name.fn_00744f6f('>');
+		}
+		g_00c800d8 = a;
+		g_00c800f4 = b;
+		g_00c800f8 = c;
+		return name;
+	}
+	return D(1);
+}
