@@ -153,3 +153,41 @@ char *fn_0073b31d(const double *value, char *out, int precision, int upper)
 	fn_0073b37e(out, precision, upper, parts, 0);
 	return out;
 }
+
+// FUNCTION: STARFLEETOP 0x0073b37e
+char *fn_0073b37e(char *out, int precision, int upper, int *parts, char general)
+{
+	if (general)
+		fn_0073b620(out + (parts[0] == '-'), precision > 0);
+	char *p = out;
+	if (parts[0] == '-')
+		*p++ = '-';
+	if (precision > 0) {
+		*p = p[1];
+		*++p = g_0088ede0;
+	}
+	p += precision + !general;
+	p = fn_007364c0(p, "e+000");
+	if (upper)
+		*p = 'E';
+	++p;
+	if (*(const char *)parts[3] != '0') {
+		int exponent = parts[1] - 1;
+		if (exponent < 0) {
+			exponent = -exponent;
+			*p = '-';
+		}
+		++p;
+		if (exponent >= 100) {
+			*p += exponent / 100;
+			exponent %= 100;
+		}
+		++p;
+		if (exponent >= 10) {
+			*p += exponent / 10;
+			exponent %= 10;
+		}
+		p[1] += exponent;
+	}
+	return out;
+}
