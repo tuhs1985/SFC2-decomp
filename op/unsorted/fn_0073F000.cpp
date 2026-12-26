@@ -213,3 +213,15 @@ int fn_0073f606()
 }
 
 // MATCH-ONLY: save the x87 status without waiting, then clear exceptions.
+// FUNCTION: STARFLEETOP 0x0073f614
+int fn_0073f614()
+{
+	short status;
+	__asm {
+		fnstsw status
+		fnclex
+	}
+	return status;
+}
+
+// MATCH-ONLY: update the masked bits of the x87 control word.
