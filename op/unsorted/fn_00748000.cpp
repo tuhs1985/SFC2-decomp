@@ -118,3 +118,77 @@ void fn_00748230(char **data)
 		::operator delete(data[9]);
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0074827e
+int fn_0074827e()
+{
+	// HYPOTHESIS: the lookup failure reaches cleanup with both table pointers unassigned. Static comparison only.
+	struct {
+		unsigned short *narrowTable, *wideTable, *wide;
+		unsigned char *bytes;
+	} pointers;
+	pointers.bytes = 0;
+	pointers.wide = 0;
+	int status;
+	CPINFO info;
+	if (g_00c7ffdc) {
+		if (g_00c7ffec || !fn_0074b458(0, g_00c80268, 0x1004, &g_00c7ffec)) {
+			pointers.narrowTable = (unsigned short *)malloc(514);
+			pointers.wideTable = (unsigned short *)malloc(514);
+			pointers.bytes = (unsigned char *)malloc(257);
+			pointers.wide = (unsigned short *)malloc(514);
+			if (pointers.narrowTable && pointers.wideTable && pointers.bytes && pointers.wide) {
+				int i;
+				unsigned char *range;
+				for (i = 0; i < 256; ++i)
+					pointers.bytes[i] = (unsigned char)i;
+				if (GetCPInfo(g_00c7ffec, &info) && info.MaxCharSize <= 2) {
+					g_0088eddc = (unsigned short)info.MaxCharSize;
+					if (g_0088eddc > 1)
+						for (range = &info.LeadByte[0]; range[0] && range[1]; range += 2)
+							for (i = range[0]; i <= range[1]; ++i)
+								pointers.bytes[i] = 0;
+					if (fn_00745f7c(CT_CTYPE1, (const char *)pointers.bytes, 256, pointers.narrowTable + 1, 0, 0, 0)) {
+						pointers.narrowTable[0] = 0;
+						unsigned short *cursor;
+						for (i = 0, cursor = pointers.wide; i < 256; ++i)
+							*cursor++ = (unsigned short)i;
+						if (fn_00749bdd(CT_CTYPE1, pointers.wide, 256, pointers.wideTable + 1, 0, 0)) {
+							pointers.wideTable[0] = 0;
+							if (g_0088eddc > 1)
+								for (range = &info.LeadByte[0]; range[0] && range[1]; range += 2)
+									for (i = range[0]; i <= range[1]; ++i)
+										pointers.narrowTable[i + 1] = 0x8000;
+							g_0088ebd4 = pointers.wideTable + 1;
+							g_0088ebd0 = pointers.narrowTable + 1;
+							if (g_00c80254)
+								free(g_00c80254);
+							g_00c80254 = pointers.narrowTable;
+							if (g_00c80258)
+								free(g_00c80258);
+							g_00c80258 = pointers.wideTable;
+							status = 0;
+							free(pointers.bytes);
+							free(pointers.wide);
+							return status;
+						}
+					}
+				}
+			}
+		}
+		free(pointers.narrowTable);
+		free(pointers.wideTable);
+		status = 1;
+		free(pointers.bytes);
+		free(pointers.wide);
+		return status;
+	} else {
+		g_0088ebd0 = g_0088ebda;
+		g_0088ebd4 = g_0088ebda;
+		free(g_00c80254);
+		free(g_00c80258);
+		g_00c80254 = 0;
+		g_00c80258 = 0;
+		return 0;
+	}
+}
