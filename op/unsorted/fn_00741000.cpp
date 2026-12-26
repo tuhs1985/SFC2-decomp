@@ -274,3 +274,11 @@ char *fn_00741326(const struct tm *time)
 	*p = 0;
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x007413f0
+char *fn_007413f0(char *dest, int number)
+{
+	*dest++ = (char)('0' + number / 10);
+	*dest++ = (char)('0' + number % 10);
+	return dest;
+}
