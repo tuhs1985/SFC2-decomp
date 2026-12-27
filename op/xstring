@@ -163,6 +163,9 @@ public:
 	{
 		return ( append( _S, _Tr::length( _S ) ) );
 	}
+#ifdef XSTRING_OUT_OF_LINE_APPEND_FILL
+	_Myt& append( size_type _M, _E _C );
+#else
 	_Myt& append( size_type _M, _E _C )
 	{
 		if ( npos - _Len <= _M )
@@ -175,6 +178,7 @@ public:
 		}
 		return ( *this );
 	}
+#endif
 	_Myt& append( _It _F, _It _L )
 	{
 		return ( replace( end(), end(), _F, _L ) );

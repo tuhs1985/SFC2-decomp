@@ -20,6 +20,25 @@ extern tParsePath g_00c80868;
 
 #include "Tiger/tFile.h"
 
+// FUNCTION: STARFLEETOP 0x00757060
+// FUNCTION: STARFLEETOP 0x00757030
+std::vector<tDir> tFile::fSearchVector;
+
+// The directories tFile::mInit looks up; the SDK's library names them as statics of the
+// original's tFile unit.
+// FUNCTION: STARFLEETOP 0x007570a0
+static tDir gAppDir;
+// FUNCTION: STARFLEETOP 0x007570d0
+static tDir gQ3Dir;
+// FUNCTION: STARFLEETOP 0x00757100
+static tDir gAssetsDir;
+// FUNCTION: STARFLEETOP 0x00757130
+static tDir gSoundsDir;
+// FUNCTION: STARFLEETOP 0x00757160
+static tDir gArtDir;
+// FUNCTION: STARFLEETOP 0x00757190
+static tDir gMoviesDir;
+
 // FUNCTION: STARFLEETOP 0x00757250
 tPath tFile::gGetPath( tString path, tDir dir )
 {
@@ -29,17 +48,6 @@ tPath tFile::gGetPath( tString path, tDir dir )
 #include "Tiger/tFileSession.h"
 
 extern tFileSession* g_00c808c8;	// HYPOTHESIS: the file session at 0x00c808c8.
-
-// The directories tFile::mInit looks up; the SDK's library names them as statics of the
-// original's tFile unit.
-static tDir gSoundsDir;
-static tDir gArtDir;
-static tDir gAppDir;
-static tDir gQ3Dir;
-static tDir gAssetsDir;
-static tDir gMoviesDir;
-
-std::vector<tDir> tFile::fSearchVector;
 
 // FUNCTION: STARFLEETOP 0x00757310
 void tFile::mInit( void )

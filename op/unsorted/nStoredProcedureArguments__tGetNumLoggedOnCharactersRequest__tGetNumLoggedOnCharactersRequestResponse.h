@@ -12,6 +12,7 @@ namespace nStoredProcedureArguments { class tGetNumLoggedOnCharactersRequest::tG
 	{
 	public:
 		tGetNumLoggedOnCharactersRequestResponse();
+		int32 fn_005e8f21() const;
 		tGetNumLoggedOnCharactersRequestResponse( int32 param_1, int32 param_2 );
 
 		// HYPOTHESIS: the meaning; the second argument of 0x00555213, presumably the count.

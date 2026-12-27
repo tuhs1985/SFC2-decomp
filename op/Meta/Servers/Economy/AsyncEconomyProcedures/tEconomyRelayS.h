@@ -19,6 +19,7 @@
 class tEconomyRelayS : public tRelay
 {
 public:
+	int32 fn_0073ea74();
 	tEconomyRelayS();
 	virtual ~tEconomyRelayS();
 

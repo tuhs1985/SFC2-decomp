@@ -41,6 +41,7 @@ namespace nStoredProcedureArguments
 		class tEconomicStatusResponse : public nSwitch::tResponse
 		{
 		public:
+			tEmpireEconomicStatus& fn_0058c2e1();
 			tEconomicStatusResponse();
 			tEconomicStatusResponse( const tEmpireEconomicStatus& status, int32u param_2, int32u param_3 );
 			virtual void StreamOut( nDataStore::tOutput& output ) const;

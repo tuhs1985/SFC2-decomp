@@ -52,12 +52,14 @@ namespace nSwitch
 		// HYPOTHESIS: registers a callback for a message kind; called with 2 by the client
 		// news procedures.
 		void fn_00718f10( int32 param_1, tCallback<const nDataStore::tBuffer*>* param_2 );
+		// HYPOTHESIS: copy the by-value address and the procedure ID under the same lock.
+		void fn_00718db0( tSmartPtr<tAddress> address, int16 id );
 		void fn_00719050();
 		// HYPOTHESIS: called with the value later given to fn_00719580.
-		void fn_00719200( int32 param_1 );
+		void fn_00719200( int8u param_1 );
 		// HYPOTHESIS: takes the kind of a registered callback (0x0057d63c and 0x005a0dc9
 		// hand it 10); neither uses a result.
-		void fn_00719360( int32 param_1 );
+		void fn_00719360( int16 param_1 );
 		// 0x00719490 returns the address at +0x3c with a plain ret. The value from
 		// 0x00719580 is the next argument of the request constructor.
 		int32 fn_00719580( int32 param_1 );

@@ -26,6 +26,7 @@ public:
 	tEmpireEconomicStatus& fn_005b676a( const tEmpireEconomicStatus& other );
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
+	long fn_005b64dc();
 	// HYPOTHESIS: 0x005a768d calls this on the status and consumes an x87 result.
 	float fn_005b681f();
 	// HYPOTHESIS: reads three floats under the lock at +0x18; a stream-in by its body.
