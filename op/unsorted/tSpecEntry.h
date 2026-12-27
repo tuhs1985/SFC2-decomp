@@ -31,6 +31,16 @@ public:
 	std::string fn_0059156b();
 	tStoresState* fn_0054a889();
 
+	// HYPOTHESIS: 0x00591160 passes this with a full count from the input array.
+	// The four 25-entry arrays are those of field_0xf8.m0c.
+	bool fn_0059093e( int param_1, long param_2, std::string param_3 );
+	// HYPOTHESIS: the loader takes a line of ship-specification text and returns false for an unknown race.
+	bool fn_00590a34( const std::string& text );
+	// The weight calculation at 0x005145bd ignores the passed string. Its body is shared.
+	float fn_005145bd( const std::string& text );
+	// HYPOTHESIS: this shared getter reads the entry at +0x70.
+	int fn_005915f2();
+
 	int				field_0xc;
 	std::string		field_0x10;
 	std::string		field_0x20;
