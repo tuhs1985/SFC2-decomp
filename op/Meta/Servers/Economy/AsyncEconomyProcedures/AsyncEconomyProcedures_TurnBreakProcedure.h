@@ -14,6 +14,7 @@
 #include "unsorted/nStoredProcedureArguments__tTurnAnnouncement.h"
 
 class tEconomyRelayS;
+class fn_005578b0_Vector;
 
 namespace nAsyncEconomyProcedures { class tTurnBreak : public nSwitch::tAsyncProcedure
 	{
@@ -37,6 +38,25 @@ namespace nAsyncEconomyProcedures { class tTurnBreak : public nSwitch::tAsyncPro
 		// HYPOTHESIS: a callback taking the ship scrapping response.
 		void fn_005a7296( const nDataStore::tBuffer* buffer );
 		virtual void vfunction5();
+
+		// HYPOTHESIS: callback 4 reads the number of logged-on characters.
+		void fn_005a7358( const nDataStore::tBuffer* buffer );
+
+		// HYPOTHESIS: callback 5 receives the economic status response.
+		void fn_005a73dc( const nDataStore::tBuffer* buffer );
+		// HYPOTHESIS: build the ship creation request after receiving the status.
+		void fn_005a74df();
+
+		// HYPOTHESIS: the three allocation passes share a vector. Each pass
+		// consumes the integer remainder returned by the previous pass.
+		void fn_005a75d2( fn_005578b0_Vector& params );
+		double fn_005a7639();
+		int fn_005a7713( double amount, int band, fn_005578b0_Vector& params );
+		int fn_005a77c5( double amount, int band, fn_005578b0_Vector& params );
+		void fn_005a7888( double amount, int band, fn_005578b0_Vector& params );
+
+		// HYPOTHESIS: the allocation passes supply a ship class and use the result as a double.
+		double fn_005a79c7( int classType );
 
 	protected:
 		// HYPOTHESIS: the relay the procedure belongs to.
